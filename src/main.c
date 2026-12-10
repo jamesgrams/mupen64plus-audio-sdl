@@ -45,7 +45,7 @@
 #include "m64p_types.h"
 
 /* version info */
-#define SDL_AUDIO_PLUGIN_VERSION 0x020509
+#define SDL_AUDIO_PLUGIN_VERSION 0x020600
 #define AUDIO_PLUGIN_API_VERSION 0x020000
 #define CONFIG_API_VERSION       0x020100
 #define CONFIG_PARAM_VERSION     1.00
@@ -236,7 +236,7 @@ EXPORT m64p_error CALL PluginStartup(m64p_dynlib_handle CoreLibHandle, void *Con
     ConfigSetDefaultInt(l_ConfigAudio, "VOLUME_CONTROL_TYPE",   VOLUME_TYPE_SDL,       "Volume control type: 1 = SDL (only affects Mupen64Plus output)  2 = OSS mixer (adjusts master PC volume)");
     ConfigSetDefaultInt(l_ConfigAudio, "VOLUME_ADJUST",         5,                     "Percentage change each time the volume is increased or decreased");
     ConfigSetDefaultInt(l_ConfigAudio, "VOLUME_DEFAULT",        80,                    "Default volume when a game is started.  Only used if VOLUME_CONTROL_TYPE is 1");
-    ConfigSetDefaultBool(l_ConfigAudio, "AUDIO_SYNC", 0,                               "Synchronize Video/Audio");
+    ConfigSetDefaultBool(l_ConfigAudio, "AUDIO_SYNC",           1,                     "Synchronize Video/Audio");
 
 #ifdef USE_AUDIORESOURCE
     setenv("PULSE_PROP_media.role", "x-maemo", 1);
@@ -322,9 +322,8 @@ EXPORT void CALL AiDacrateChanged(int SystemType)
         return;
 
     unsigned int frequency = dacrate2freq(vi_clock_from_system_type(SystemType), *AudioInfo.AI_DACRATE_REG);
-    unsigned int bits = 1 + (*AudioInfo.AI_BITRATE_REG);
 
-    sdl_set_format(l_sdl_backend, frequency, bits);
+    sdl_set_frequency(l_sdl_backend, frequency);
 }
 
 EXPORT void CALL AiLenChanged(void)
